@@ -2,7 +2,7 @@ name: build-image
 on:
   push:
     branches: [main]
-    paths: [Dockerfile, .github/workflows/build.yml]
+    paths: [Dockerfile, cli/**, .github/workflows/build.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,6 +30,6 @@ jobs:
           push: true
           provenance: false
           tags: |
-            ghcr.io/resendegu/gha-runner-image:2.339.1-pw1.64.0-r1
+            ghcr.io/resendegu/gha-runner-image:2.339.1-pw1.64.0-r2
             ghcr.io/resendegu/gha-runner-image:latest
       - run: echo "digest=${{ steps.build.outputs.digest }}" >> "$GITHUB_STEP_SUMMARY"
